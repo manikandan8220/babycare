@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-5 bg-white">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb bg-white px-0">
+        <li class="breadcrumb-item"><a href="#">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Soap</li>
+      </ol>
+    </nav>
+
+    <!-- Filter Dropdown -->
+    <div class="d-flex justify-content-end mb-3">
+      <select class="form-select form-select-sm w-auto" id="priceFilter">
+        <option value="all">🔎 Filter by Price</option>
+        <option value="100-1000">₹100 - ₹1000</option>
+        <option value="1000-1500">₹1000 - ₹1500</option>
+        <option value="1500+">₹1500 and above</option>
+      </select>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4" id="productGrid">
+      {% for product in products %}
+      <div class="col product" data-price="{{ product.price }}">
+        <div class="card h-100 rounded-4 shadow-sm position-relative border-0">
+          <a href="{% url 'product' %}" class="stretched-link"></a>
+          <span class="position-absolute top-0 start-0 bg-info text-white fw-bold px-3 py-1 rounded-bottom-end">NEW</span>
+          <div class="p-3 text-center">
+            <img src="{% static product.image %}" class="img-fluid" alt="{{ product.name }}" style="max-height: 180px;">
+          </div>
+          <div class="bg-light rounded-bottom-4 p-3 position-relative">
+            <h6 class="fw-bold text-dark mb-1">{{ product.name }}</h6>
+            <div class="text-warning small mb-1">★★★★★</div>
+            <p class="mb-1">
+              <span class="text-muted text-decoration-line-through">MRP ₹{{ product.mrp }}</span>
+            </p>
+            <p class="fw-bold text-dark mb-0">Price ₹{{ product.price }}</p>
+            <a href="#" class="btn btn-info btn-sm fw-bold text-white position-absolute top-0 end-0 rounded-pill px-3 mt-2 me-2">Buy</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-4">
+      <nav>
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- Extra CSS for rounded styles -->
+<style>
+  .rounded-4 {
+    border-radius: 1rem !important;
+  }
+  .rounded-bottom-4 {
+    border-bottom-left-radius: 1rem !important;
+    border-bottom-right-radius: 1rem !important;
+  }
+</style>
+
+<!-- Price Filter Script -->
+<script>
+  document.getElementById('priceFilter').addEventListener('change', function () {
+    const range = this.value;
+    const products = document.querySelectorAll('.product');
+    products.forEach(product => {
+      const price = parseInt(product.getAttribute('data-price'));
+
+      if (range === 'all') {
+        product.style.display = 'block';
+      } else if (range === '100-1000' && price >= 100 && price <= 1000) {
+        product.style.display = 'block';
+      } else if (range === '1000-1500' && price > 1000 && price <= 1500) {
+        product.style.display = 'block';
+      } else if (range === '1500+' && price > 1500) {
+        product.style.display = 'block';
+      } else {
+        product.style.display = 'none';
+      }
+    });
+  });
+</script>
+{% endblock %}

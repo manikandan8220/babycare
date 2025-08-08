@@ -1,0 +1,206 @@
+<!-- babycare_app/templates/home.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+  <section style="margin:0; padding:0; background: linear-gradient(to bottom, #bde3ef 0%, #ffffff 100%);">
+    <div class="container-fluid py-5">
+        <div class="row align-items-center text-white">
+          <!-- Left text column -->
+          <div class="col-lg-6 text-center text-lg-start px-5">
+            <h1 class="fw-bold display-5 text-white">Gentle Care for Growing Joy</h1>
+            <p class="lead mt-4">
+              Premium baby care products crafted with love, purity,<br />
+              and the softest materials – because your baby deserves<br />
+              the best.
+            </p>
+          </div>
+          <!-- Right image column -->
+          <div class="col-lg-6 text-center mt-4 mt-lg-0">
+            <img src="{% static 'images/r1.png' %}"  alt="Baby Image" class="img-fluid" style="max-width: 100%; height: auto;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- Featured Categories Section -->
+
+<section class="py-5 text-center">
+  <div class="container" style="max-width: 90%;">
+    <h2 class="fw-bold">Featured Categories</h2>
+    <p class="text-secondary">Everything Your Baby Needs</p>
+    <div class="row justify-content-center g-4 mt-4">
+      {% for item in categories %}
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="border border-info rounded-4 d-flex flex-column h-100 overflow-hidden">
+          <div class="p-3">
+            <img src="{% static item.img %}" alt="{{ item.title }}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px;">
+          </div>
+          <div class="bg-info-subtle px-3 py-4 border-top border-info rounded-bottom position-relative">
+            <span class="fw-semibold">{{ item.title }}</span>
+            <div class="position-absolute bottom-0 end-0 bg-info px-3 py-2 rounded-top-start">
+              <i class="bi bi-box-arrow-up-right text-dark"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Why Parents Trust Us Section -->
+
+<section class="bg-light py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-2">Why Parents Trust Us</h2>
+    <p class="text-muted mb-5">Designed with Love. Backed by Science.</p>
+    <div class="row justify-content-center gy-4">
+      {% for item in trust_items %}
+      <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+        <div class="border border-info rounded-4 p-3 bg-white h-100 d-flex flex-column align-items-center">
+          <img src="{% static item.img %}" alt="{{ item.title }}" class="mb-3" width="50" height="50">
+          <div class="bg-info bg-opacity-25 p-3 rounded-3 shadow-sm w-100">
+            <p class="fw-bold mb-1">{{ item.title }}</p>
+            <p class="small mb-0">{{ item.desc }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- Best Sellers -->
+<section class="py-5 text-center" style="font-family: Arial, sans-serif;">
+  <div class="container">
+    <h2 class="fw-bold mb-2" style="font-size: 36px;">Best Sellers</h2>
+    <p class="mb-5" style="font-size: 20px;">Our Most Loved Products</p>
+
+    <div class="row justify-content-center gy-4">
+      {% for product in products %}
+      <div class="col-md-4">
+        <div class="card border-1 shadow-sm" style="border-radius: 15px;">
+          <div class="position-relative">
+            <span style="position:absolute; top:0; left:0; background:#00bcd4; color:#fff; padding:6px 15px; border-top-left-radius:15px; border-bottom-right-radius:10px; font-weight:bold; font-size:14px;">
+              {{ product.label }}
+            </span>
+            <img src="{% static product.image %}" class="card-img-top p-3" style="border-radius: 10px;" alt="{{ product.name }}">
+          </div>
+          <div class="p-3" style="background-color: #b4e3f1; border-bottom-left-radius:15px; border-bottom-right-radius:15px;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="fw-bold mb-0 text-start">{{ product.name }}</h5>
+              <button class="btn btn-sm" style="background-color:#00bcd4; color:white; border-radius:15px; font-weight:bold;">Buy</button>
+            </div>
+            <div class="text-start mb-1">
+              <span class="text-warning fs-5">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </span>
+            </div>
+            <div class="text-start">
+              <span style="text-decoration: line-through; color: gray; font-weight: bold;">MRP ₹{{ product.mrp }}</span>
+              <span class="fw-bold" style="margin-left: 10px;">Price ₹{{ product.price }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- Trending Products -->
+<section class="py-5" style="font-family: Arial, sans-serif;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="font-size: 36px;">Trending Products</h2>
+      <p style="font-size: 18px;">Parent Favorites, Baby Approved</p>
+    </div>
+
+    {% for item in trending_products %}
+    <div class="row align-items-center mb-5">
+      {% if item.reverse %}
+        <!-- Content First for reversed layout -->
+        <div class="col-md-6 text-md-start text-center">
+          <h3 class="fw-bold mb-3" style="font-size: 28px;">{{ item.title }}</h3>
+          <p style="font-size: 18px; line-height: 1.6;">{{ item.description }}</p>
+          <a href="#" class="btn" style="background-color: #b4e3f1; color: black; border-radius: 30px; padding: 10px 30px; font-size: 16px; font-weight: 600;">
+            Buy Now ↗
+          </a>
+        </div>
+        <div class="col-md-6 mb-4 mb-md-0 text-center">
+          <img src="{% static item.image %}" alt="{{ item.title }}" class="img-fluid" style="border-radius: 20px; max-width: 100%;">
+        </div>
+      {% else %}
+        <!-- Image First -->
+        <div class="col-md-6 mb-4 mb-md-0 text-center">
+          <img src="{% static item.image %}" alt="{{ item.title }}" class="img-fluid" style="border-radius: 20px; max-width: 100%;">
+        </div>
+        <div class="col-md-6 text-md-start text-center">
+          <h3 class="fw-bold mb-3" style="font-size: 28px;">{{ item.title }}</h3>
+          <p style="font-size: 18px; line-height: 1.6;">{{ item.description }}</p>
+          <a href="#" class="btn" style="background-color: #b4e3f1; color: black; border-radius: 30px; padding: 10px 30px; font-size: 16px; font-weight: 600;">
+            Buy Now ↗
+          </a>
+        </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- Testimonials -->
+<section class="text-center py-5" style="background-color: #ffffff;">
+    <h2 style="font-weight: 700; font-size: 40px;">Customer Testimonials</h2>
+    <p style="font-size: 20px; color: #333;">Parent Favorites, Baby Approved</p>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            {% for t in testimonials %}
+            <div class="col-md-4 col-sm-12 mb-4 d-flex justify-content-center">
+                <div style="background-color: #d4f1fd; border-radius: 30px 10px 30px 10px; padding: 30px; width: 100%; max-width: 320px; text-align: center;">
+                    <img src="{{ t.img }}" alt="{{ t.name }}" class="rounded-circle mb-3" width="70">
+                    <p style="font-weight: 600;">{{ t.name }} – {{ t.location }}</p>
+                    <p style="font-size: 15px;">"{{ t.message }}"</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+<!-- FAQ -->
+<div class="container py-5" style="max-width: 800px;">
+  <h2 class="text-center fw-bold mb-2" style="font-size: 2.5rem;">Frequently Asked Questions</h2>
+  <p class="text-center mb-4" style="font-size: 1.1rem;">We’re Here to Help – Every Step of the Way</p>
+
+  <div class="accordion" id="faqAccordion" style="border-top: 1px solid #0daee8;">
+    {% for faq in faqs %}
+    <div class="accordion-item border-0 border-bottom" style="border-color: #0daee8;">
+      <h2 class="accordion-header">
+        <button class="accordion-button bg-white collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q{{ forloop.counter }}" aria-expanded="false" aria-controls="q{{ forloop.counter }}"
+          style="font-weight: 600; font-size: 1.1rem; color: #1b0032;">
+          {{ faq.question }}
+        </button>
+      </h2>
+      <div id="q{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body" style="color: #1b0032; font-weight: 500;">
+          {{ faq.answer }}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
+
+

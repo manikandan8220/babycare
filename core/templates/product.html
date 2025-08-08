@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-4">
+  <div class="row g-4">
+    <!-- Thumbnails -->
+    <div class="col-md-1 d-none d-md-block">
+      {% for i in "1234" %}
+        <img src="{% static 'images/soap1.png' %}" class="img-fluid mb-3 border border-2 rounded" alt="thumb" style="width:100px;">
+      {% endfor %}
+    </div>
+
+    <!-- Main Image -->
+    <div class="col-md-5">
+      <div class="bg-info p-2 rounded-4 text-center">
+        <span class="badge bg-primary float-end">Coupon: EB55</span>
+        <img id="product-img" src="{% static 'images/soap3.png' %}" class="img-fluid mt-4" alt="main" style="max-height: 450px;">
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="col-md-6">
+      <h4 id="prod-title" style="font-weight:600;">
+        New Born Pampers Active Baby Diapers, Small, 22 Count & Pampers Baby Dry Diapers
+      </h4>
+      <p class="mb-1">
+        <span class="text-warning">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <small>(18 Reviews)</small>
+        <span class="text-success ms-3">| In Stock</span>
+      </p>
+
+      <p style="color:#4b4b4b; font-size:15px;">Give your baby the gentle care they deserve with Earthbubs Premium Baby Pampers...</p>
+
+      <div class="mb-2">
+        <strong>Colours:</strong>
+        <span class="ms-2" style="width:15px;height:15px;background:#ff00ff;border-radius:50%;display:inline-block;"></span>
+        <span class="ms-2" style="width:15px;height:15px;background:#00ccff;border-radius:50%;display:inline-block;"></span>
+      </div>
+
+      <div class="mb-2"><strong>Size:</strong> Free Size</div>
+
+      <div class="mb-2">
+        <span style="text-decoration: line-through; color:gray; font-weight:500;">MRP ₹1044.00</span>
+        <span style="font-size: 22px; font-weight:600; color:#000;"> &nbsp;Sale Price ₹<span id="price">700</span></span>
+      </div>
+
+      <!-- Quantity + Subtotal -->
+      <div class="d-flex align-items-center mb-3">
+        <button onclick="decreaseQty()" class="btn btn-outline-secondary btn-sm">-</button>
+        <input id="qty" type="text" value="1" class="form-control text-center mx-2" style="width:60px;" readonly>
+        <button onclick="increaseQty()" class="btn btn-outline-secondary btn-sm">+</button>
+        <span class="ms-3 fw-bold">Subtotal: ₹<span id="subtotal">700</span></span>
+      </div>
+
+      <!-- Buy Now Button -->
+      <button onclick="handleBuyNow()" class="btn btn-info btn-lg text-white fw-semibold" style="width: 180px;">Buy Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let qty = 1;
+  const price = 700;
+
+  function updateSubtotal() {
+    const subtotal = qty * price;
+    document.getElementById('subtotal').innerText = subtotal;
+    document.getElementById('qty').value = qty;
+  }
+
+  function increaseQty() {
+    qty++;
+    updateSubtotal();
+  }
+
+  function decreaseQty() {
+    if (qty > 1) {
+      qty--;
+      updateSubtotal();
+    }
+  }
+
+  function handleBuyNow() {
+    const item = {
+      title: document.getElementById("prod-title").innerText,
+      price: price,
+      image: document.getElementById("product-img").src,
+      qty: qty,
+      subtotal: qty * price
+    };
+    localStorage.setItem("cartData", JSON.stringify([item]));
+
+    const summary = {
+      subtotal: item.subtotal,
+      discount: 250,
+      total: Math.max(0, item.subtotal - 250)
+    };
+    localStorage.setItem("summary", JSON.stringify(summary));
+
+    window.location.href = "{% url 'addtocard' %}";
+  }
+
+  updateSubtotal();
+</script>
+{% endblock %}

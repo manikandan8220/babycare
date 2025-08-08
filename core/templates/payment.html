@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+  <p style="font-size: 14px;">Home &gt; Add to Cart &gt; <b>Payments</b></p>
+  <h5 class="mb-4">Details</h5>
+
+  <form method="post" action="{% url 'success' %}">
+    {% csrf_token %}
+    <div class="row">
+      <!-- Left Form -->
+      <div class="col-lg-8">
+        <div class="p-4 rounded border">
+          <div class="mb-3"><label>First Name*</label><input name="first_name" required class="form-control bg-light"></div>
+          <div class="mb-3"><label>Company Name</label><input name="company" class="form-control bg-light"></div>
+          <div class="mb-3"><label>Street Address</label><input name="street" class="form-control bg-light"></div>
+          <div class="mb-3"><label>Apartment</label><input name="apartment" class="form-control bg-light"></div>
+          <div class="mb-3"><label>City*</label><input name="city" required class="form-control bg-light"></div>
+          <div class="mb-3"><label>Phone*</label><input name="phone" required class="form-control bg-light"></div>
+          <div class="mb-3"><label>Email*</label><input name="email" required class="form-control bg-light"></div>
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" checked>
+            <label class="form-check-label">Save for next time</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="p-4 border rounded">
+          <h6>Cart Total</h6>
+          <div class="d-flex justify-content-between"><span>Subtotal:</span><span>₹<span id="subtotal">0</span></span></div>
+          <div class="d-flex justify-content-between"><span>Discount:</span><span>₹<span id="discount">0</span></span></div>
+          <div class="d-flex justify-content-between"><span>Shipping:</span><span>Free</span></div>
+          <hr>
+          <div class="d-flex justify-content-between"><strong>Total:</strong><strong>₹<span id="total">0</span></strong></div>
+
+          <!-- Payment Icons -->
+          <div class="my-2">
+            <img src="https://img.icons8.com/color/48/google-pay.png" width="35">
+            <img src="https://img.icons8.com/color/48/apple-pay.png" width="35">
+            <img src="https://img.icons8.com/color/48/amazon.png" width="35">
+            <img src="https://img.icons8.com/color/48/paypal.png" width="35">
+            <img src="https://img.icons8.com/color/48/mastercard-logo.png" width="35">
+          </div>
+
+          <!-- Payment Method -->
+          <div class="mb-3">
+            <input class="form-check-input" type="radio" name="payment_method" value="cod" checked>
+            <label class="form-check-label">Cash on delivery</label>
+          </div>
+
+          <!-- Hidden Inputs to pass totals -->
+          <input type="hidden" name="subtotal" id="input-subtotal">
+          <input type="hidden" name="discount" id="input-discount">
+          <input type="hidden" name="total" id="input-total">
+
+          <button class="btn btn-info w-100 text-white">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const subtotal = localStorage.getItem("paymentSubtotal") || "0";
+    const discount = localStorage.getItem("paymentDiscount") || "0";
+    const total = localStorage.getItem("paymentTotal") || "0";
+
+    // Show on UI
+    document.getElementById("subtotal").innerText = subtotal;
+    document.getElementById("discount").innerText = discount;
+    document.getElementById("total").innerText = total;
+
+    // Store in hidden inputs for form submission
+    document.getElementById("input-subtotal").value = subtotal;
+    document.getElementById("input-discount").value = discount;
+    document.getElementById("input-total").value = total;
+  });
+</script>
+{% endblock %}
+
